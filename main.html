@@ -1,16 +1,49 @@
+
 <!DOCTYPE html>
-
 <html>
-
 <head>
-	<link rel="stylesheet" href="styles.css">
+    <title>Color Boxes</title>
+    <style>
+        .container {
+            display: grid;
+            grid-template-columns: repeat(20, 1fr);
+            gap: 3px;
+        }
+    </style>
 </head>
 
 <body>
-	<!-- the entire body must be written by student -->
-    <script type="text/javascript" src="./script.js">
-</script>
+
+    <div class="container"></div>
+
+    <script>
+        const container = document.querySelector(".container");
+
+        container.style.border = "1px solid black";
+
+        for (let i = 0; i < 800; i++) {
+
+            const box = document.createElement("div");
+
+            box.style.height = "30px";
+            box.style.backgroundColor = "black";
+            box.style.border = "1px solid black";
+            box.style.cursor = "pointer";
+
+            box.addEventListener("mouseover", () => {
+
+                const random = Math.floor(Math.random() * 16777216);
+
+                const color = "#" + random.toString(16).padStart(6, "0");
+
+                box.style.backgroundColor = color;
+
+            });
+
+            container.appendChild(box);
+        }
+    </script>
 
 </body>
-
 </html>
+
